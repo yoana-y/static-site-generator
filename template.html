@@ -1,13 +1,30 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ Title }}</title>
+    <title>{{ Title }} // YoRHa Archive</title>
     <link href="/index.css" rel="stylesheet" />
   </head>
 
   <body>
-    <article>{{ Content }}</article>
+    <header class="site-header">
+      <a class="brand" href="/">YoRHa Archive</a>
+      <nav>
+        <a href="/">Archive</a>
+        <a href="/story">Record</a>
+        <a href="/characters">Units</a>
+        <a href="/themes">Analysis</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>{{ Content }}</article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Unofficial fan archive. NieR:Automata belongs to Square Enix and PlatinumGames.</p>
+      <p>Glory to mankind</p>
+    </footer>
   </body>
 </html>

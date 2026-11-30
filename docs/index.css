@@ -1,130 +1,392 @@
-body {
-  background-color: #1f1c25;
-  color: #f0e6d1;
-  font-family: "Luminari", "Georgia", serif;
-  line-height: 1.7;
-  margin: 0;
-  padding: 20px;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap");
+
+/* ---------- Colors: the beige game menu, and a dark "machine" mode ---------- */
+
+:root {
+  --bg: #d1cdb7;
+  --bg-deep: #c3bea6;
+  --panel: #dcd8c0;
+  --ink: #4e4b42;
+  --ink-soft: #6d685b;
+  --line: #8a8573;
+  --accent: #a84a35;
+  --select-bg: #4e4b42;
+  --select-ink: #dcd8c0;
+  --code-bg: #2f2d28;
+  --code-ink: #d1cdb7;
+  --scanline: rgba(78, 75, 66, 0.06);
 }
 
-b {
-  font-weight: 900;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1c19;
+    --bg-deep: #161512;
+    --panel: #26241f;
+    --ink: #d6d1b9;
+    --ink-soft: #a7a28d;
+    --line: #6a6656;
+    --accent: #d8735a;
+    --select-bg: #d6d1b9;
+    --select-ink: #1d1c19;
+    --code-bg: #0f0e0c;
+    --code-ink: #d6d1b9;
+    --scanline: rgba(214, 209, 185, 0.04);
+  }
 }
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font-family: "Noto Sans", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  background:
+    repeating-linear-gradient(0deg, var(--scanline) 0 1px, transparent 1px 4px),
+    var(--bg);
+}
+
+::selection {
+  background: var(--select-bg);
+  color: var(--select-ink);
+}
+
+/* ---------- Header and menu ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 0 -2px var(--bg-deep), 0 4px 0 -1px var(--line);
+}
+
+.brand {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.6em;
+  background: var(--ink);
+  vertical-align: 0.05em;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+nav a {
+  padding: 0.2rem 0.85rem;
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  transition: background 0.15s, color 0.15s;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--select-bg);
+  color: var(--select-ink);
+  outline: none;
+}
+
+/* ---------- Page panel ---------- */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem) 1rem 4rem;
+}
+
+article > div {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 8px 8px 0 var(--bg-deep);
+}
+
+/* corner brackets, like the in-game windows */
+article > div::before,
+article > div::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 0 solid var(--ink);
+}
+
+article > div::before {
+  top: -6px;
+  left: -6px;
+  border-width: 2px 0 0 2px;
+}
+
+article > div::after {
+  right: -6px;
+  bottom: -6px;
+  border-width: 0 2px 2px 0;
+}
+
+/* ---------- Headings ---------- */
 
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  color: #dda15e;
-  margin-top: 24px;
-  margin-bottom: 16px;
-  text-shadow: 2px 2px 4px #000;
+h3 {
+  font-family: "Rajdhani", sans-serif;
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
 }
 
 h1 {
-  font-size: 2.5em;
+  position: relative;
+  margin: 0 0 1.75rem;
+  padding-bottom: 0.75rem;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  border-bottom: 1px solid var(--ink);
+}
+
+h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 30%;
+  height: 4px;
+  background: var(--ink);
 }
 
 h2 {
-  font-size: 2em;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 2.75rem 0 1rem;
+  font-size: 1.55rem;
 }
 
-h3 {
-  font-size: 1.5em;
+h2::before {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--ink);
 }
 
-h4,
-h5,
-h6 {
-  font-size: 1.2em;
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---------- Text ---------- */
+
+p {
+  margin: 0 0 1.2rem;
+}
+
+b {
+  font-weight: 600;
+}
+
+i {
+  color: var(--ink-soft);
 }
 
 a {
-  color: #e0a96d;
-  text-decoration: none;
-  border-bottom: 2px solid #e0a96d;
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-a:hover {
-  color: #f4a261;
-  border-color: #f4a261;
+article a:hover,
+article a:focus-visible {
+  background: var(--select-bg);
+  color: var(--select-ink);
+  text-decoration: none;
+  outline: none;
 }
+
+/* ---------- Images ---------- */
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.5rem auto 1rem;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: 8px 8px 0 -1px var(--panel), 8px 8px 0 0 var(--line);
+  filter: sepia(0.15) contrast(1.03);
+}
+
+/* ---------- Quotes: shown as transmissions ---------- */
+
+blockquote {
+  margin: 1.75rem 0;
+  padding: 0.9rem 1.25rem 1rem 1.4rem;
+  font-family: "Share Tech Mono", monospace;
+  letter-spacing: 0.02em;
+  background: var(--bg-deep);
+  border-left: 4px solid var(--accent);
+}
+
+blockquote::before {
+  content: "// POD 042";
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+/* ---------- Lists: menu rows ---------- */
 
 ul,
 ol {
-  padding-left: 30px;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
 }
 
+li {
+  position: relative;
+  padding: 0.55rem 0.75rem 0.55rem 2.25rem;
+  border-bottom: 1px dashed var(--line);
+  transition: background 0.15s;
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+li:hover {
+  background: var(--bg-deep);
+}
+
+ul li::before {
+  content: "";
+  position: absolute;
+  left: 0.8rem;
+  top: calc(0.55rem + 0.6em);
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+ol {
+  counter-reset: item;
+}
+
+ol li {
+  counter-increment: item;
+  padding-left: 3.25rem;
+}
+
+ol li::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute;
+  left: 0.6rem;
+  top: calc(0.55rem + 0.2em);
+  padding: 0 0.35rem;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--select-ink);
+  background: var(--select-bg);
+}
+
+/* ---------- Code ---------- */
+
 code {
-  background-color: #3c3c42;
-  border-radius: 6px;
-  color: #e9c46a;
-  padding: 0.4em 0.6em;
-  font-family: "Courier New", monospace;
+  padding: 0.1em 0.35em;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.95em;
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+}
+
+pre {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  line-height: 1.6;
+  color: var(--code-ink);
+  background: var(--code-bg);
+  border-left: 4px solid var(--accent);
 }
 
 pre code {
   padding: 0;
+  font-size: 0.95rem;
+  color: inherit;
+  background: none;
+  border: none;
 }
 
-pre {
-  background-color: #3c3c42;
-  border-radius: 6px;
-  padding: 1em;
-  overflow: auto;
-  box-shadow: 2px 2px 6px #000;
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: 2rem 1rem 2.5rem;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
 }
 
-blockquote {
-  background-color: #2e2c35;
-  border-left: 4px solid #8d99ae;
-  padding-left: 2em;
-  margin-left: 0;
-  padding-top: 0.5em;
-  padding-bottom: 0.5em;
-  padding-right: 0.5em;
-  color: #ddd;
-  font-style: italic;
+.site-footer p {
+  margin: 0.25rem 0;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 6px;
-  border: 3px solid #3c3c42;
-  box-shadow: 3px 3px 6px #000;
-}
-
-::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: #1f1c25;
-  border-radius: 6px;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #3c3c42;
-  border-radius: 6px;
-  border: 3px solid #1f1c25;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: #5a5466;
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #3c3c42 #1f1c25;
-}
-
-::-webkit-scrollbar-corner {
-  background: #1f1c25;
+.site-footer p:last-child {
+  font-weight: 700;
+  color: var(--ink);
 }
