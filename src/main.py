@@ -2,6 +2,7 @@ import os
 import shutil
 from generate_page import generate_page
 from generate_pages_recursive import generate_pages_recursive
+import sys
 
 
 def copy_directory(source, destination):
@@ -20,12 +21,17 @@ def copy_directory(source, destination):
             copy_directory(source_path, destination_path)
 
 def main():
+    if len(sys.argv) > 1:
+        basepath = sys.argv[1]
+    else:
+        basepath = "/"
+    dest = "docs"
 
-    if os.path.exists("public"):
-        shutil.rmtree("public")
-    copy_directory("static", "public")
+    if os.path.exists(dest):
+        shutil.rmtree(dest)
+    copy_directory("static", dest)
 
-    generate_pages_recursive("content", "template.html" ,"public")
+    generate_pages_recursive("content", "template.html", dest, basepath)
     
 if __name__ == "__main__":
     main()
